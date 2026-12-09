@@ -10,8 +10,11 @@
 | `font/WenYuanSansSC-Regular/` | WenYuan Sans SC（文渊黑体） | 400 | 1.110 | 191 个 woff2，约 7.1 MB |
 | `font/MapleMono-NF-CN-Regular/` | Maple Mono NF CN（含中文与 Nerd Font） | 400 | 7.900 | 254 个 woff2，约 10.9 MB |
 | `font/SarasaMonoSC-Regular/` | Sarasa Mono SC（更纱黑体等宽） | 400 | 1.0.44 | 258 个 woff2，约 15.5 MB |
+| `font/GoogleSansCode-Mono/` | Google Sans Code（等宽，可变字重） | 300–800 | 7.001 | 2 个 woff2（正体 + 斜体），约 191 KB |
+| `font/mononoki-Regular.woff2` | mononoki（本站自用，不对外提供） | 400 | — | 单个 woff2 |
 
-两个目录结构相同：`result.css` 描述所有分片，配合同目录下的 `.woff2` 使用。
+前三个目录结构相同：`result.css` 描述所有分片，配合同目录下的 `.woff2` 使用。
+`GoogleSansCode-Mono/` 是整字库单文件，同样通过 `result.css` 引用，只是不分片。
 
 每个目录还附带 `cn-font-split` 生成的报告页 `index.html`，可查看分片大小与字符覆盖：
 [文渊预览](https://cdn.life/font/WenYuanSansSC-Regular/index.html) ·
@@ -26,6 +29,7 @@
 <link rel="stylesheet" href="https://cdn.life/font/WenYuanSansSC-Regular/result.css">
 <link rel="stylesheet" href="https://cdn.life/font/MapleMono-NF-CN-Regular/result.css">
 <link rel="stylesheet" href="https://cdn.life/font/SarasaMonoSC-Regular/result.css">
+<link rel="stylesheet" href="https://cdn.life/font/GoogleSansCode-Mono/result.css">
 ```
 
 ```css
@@ -34,9 +38,13 @@ body {
 }
 
 code, pre {
-  font-family: "Maple Mono NF CN", "Sarasa Mono SC", monospace;
+  font-family: "Google Sans Code", "Maple Mono NF CN", monospace;
+  font-weight: 400; /* Google Sans Code 为可变字体，300–800 任意值 */
 }
 ```
+
+Google Sans Code 只覆盖拉丁字符，中英文混排时中文会自动回退到后面的字体，
+因此代码块里需要同时引入一套中文字体；它的可变轴 `MONO` 取 0 还能得到同族的比例版本。
 
 `result.css` 内部以相对路径引用同目录的 woff2，所以不能只引用 CSS 文件，需连同目录一起托管；
 也可以把整个目录拷进自己的项目里自托管。
@@ -64,5 +72,6 @@ code, pre {
 - Maple Mono — SIL Open Font License 1.1，许可证见 `font/MapleMono-NF-CN-Regular/LICENSE.txt`
 - WenYuan Sans SC — 见其[上游仓库](https://github.com/takushun-wu/WenYuanFonts)的许可说明
 - Sarasa Mono SC — 更纱黑体项目，基于 Iosevka、思源黑体等 OFL 字体，见[上游仓库](https://github.com/be5invis/Sarasa-Gothic)
+- Google Sans Code — SIL Open Font License 1.1，许可证见 `font/GoogleSansCode-Mono/LICENSE.txt`，上游 [github.com/googlefonts/googlesans-code](https://github.com/googlefonts/googlesans-code)
 
 本仓库仅做分发，不对字体内容作任何修改或授权。

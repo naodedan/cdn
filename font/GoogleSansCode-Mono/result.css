@@ -1,0 +1,18 @@
+/* Google Sans Code — 等宽（MONO=1），可变字重 300–800
+   字体版权归 Google 所有，SIL Open Font License 1.1，许可证见同目录 LICENSE.txt */
+
+@font-face {
+  font-family: "Google Sans Code";
+  src: url("./GoogleSansCode-Mono-Variable.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Google Sans Code";
+  src: url("./GoogleSansCode-Mono-Italic-Variable.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: italic;
+  font-display: swap;
+}
