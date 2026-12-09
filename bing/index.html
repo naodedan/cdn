@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>必应每日图片 · CDN</title>
+<link rel="icon" type="image/svg+xml" href="../cdn.svg">
+<noscript><meta http-equiv="refresh" content="0;url=today.jpg"></noscript>
+<script>location.replace("today.jpg");</script>
+<style>
+  :root { color-scheme: light dark; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    display: grid;
+    place-items: center;
+    background: #fafaf9;
+    color: #6b6b66;
+    font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+    text-align: center;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { background: #17181a; color: #9a9a95; }
+  }
+  img { width: 40px; height: auto; opacity: .8; margin-bottom: 1rem; }
+  p { margin: .25rem 0; font-size: .9rem; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+  <div>
+    <img src="../cdn.svg" alt="">
+    <p>正在跳转到今日必应图片…</p>
+    <p><a href="today.jpg">如果没有自动跳转，点这里</a></p>
+  </div>
+</body>
+</html>

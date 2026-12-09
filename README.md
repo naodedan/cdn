@@ -1,7 +1,7 @@
 # cdn
 
 个人维护的半开放静态资源 CDN，域名 [cdn.life](https://cdn.life)，通过 GitHub Pages 发布。
-目前只收录字体，全部是 `cn-font-split` 切片后的 woff2 版本，按原样提供，不保证长期可用。
+目前收录按需加载的字体（`cn-font-split` 切片的 woff2）和必应每日图片，按原样提供，不保证长期可用。
 
 ## 目录
 
@@ -37,6 +37,22 @@ code, pre {
 
 `result.css` 内部以相对路径引用同目录的 woff2，所以不能只引用 CSS 文件，需连同目录一起托管；
 也可以把整个目录拷进自己的项目里自托管。
+
+## 图片
+
+| 路由 | 内容 |
+| --- | --- |
+| [`https://cdn.life/bing`](https://cdn.life/bing) | 跳转到当天的必应壁纸 |
+| [`https://cdn.life/bing/today.jpg`](https://cdn.life/bing/today.jpg) | 当天壁纸直链（1920 × 1080），可直接放进 `<img>` |
+| [`https://cdn.life/bing/latest.json`](https://cdn.life/bing/latest.json) | 当天壁纸的日期、标题和版权信息 |
+
+```html
+<a href="https://cdn.life/bing">今日必应图片</a>
+<img src="https://cdn.life/bing/today.jpg" alt="今日必应图片">
+```
+
+`.github/workflows/bing.yml` 每天 UTC 00:20 / 08:20 从必应接口同步当天壁纸并更新 `today.jpg` 与 `latest.json`。
+图片版权归原作者，署名见 `latest.json` 的 `copyright` 字段。
 
 ## 许可
 

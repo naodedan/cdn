@@ -1,0 +1,54 @@
+name: bing-daily
+
+on:
+  schedule:
+    - cron: "20 0 * * *"
+    - cron: "20 8 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/bing.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bing-daily
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch today's Bing wallpaper
+        run: |
+          set -euo pipefail
+          mkdir -p bing
+          curl -fsSL "https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=1&mkt=zh-CN" -o /tmp/bing.json
+          enddate=$(jq -r '.images[0].enddate' /tmp/bing.json)
+          ymd="${enddate:0:4}-${enddate:4:2}-${enddate:6:2}"
+          url=$(jq -r '.images[0].url' /tmp/bing.json)
+          curl -fsSL "https://www.bing.com${url}" -o bing/today.jpg
+          jq --arg date "$ymd" --arg src "https://www.bing.com${url}" '{
+            date: $date,
+            title: .images[0].title,
+            copyright: .images[0].copyright,
+            image: "today.jpg",
+            source: $src
+          }' /tmp/bing.json > bing/latest.json
+          echo "updated to $ymd"
+
+      - name: Commit changes
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain bing)" ]; then
+            echo "no changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bing/today.jpg bing/latest.json
+          git commit -m "chore: update bing daily image ($(date -u +%F))"
+          git push

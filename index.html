@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CDN · 静态资源目录</title>
+<link rel="icon" type="image/svg+xml" href="cdn.svg">
 <link rel="stylesheet" href="font/WenYuanSansSC-Regular/result.css">
 <link rel="stylesheet" href="font/MapleMono-NF-CN-Regular/result.css">
 <style>
@@ -36,6 +37,8 @@
   }
   main { max-width: 46rem; margin: 0 auto; }
   h1 { font-size: 1.9rem; margin: 0 0 .4rem; letter-spacing: .02em; }
+  .brand { display: flex; align-items: center; gap: .55rem; }
+  .logo { height: 1.6rem; width: auto; }
   .lead { color: var(--muted); margin: 0 0 2.5rem; }
   .sr-only {
     position: absolute; width: 1px; height: 1px;
@@ -89,6 +92,21 @@
     margin-bottom: 1rem;
   }
   .card:last-of-type { margin-bottom: 1.25rem; }
+  .preview {
+    display: block;
+    margin: 1rem 0 .5rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--code-bg);
+  }
+  .preview img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .meta { font-size: .85rem; color: var(--muted); margin-bottom: 1rem; }
   article h3 { font-size: 1.15rem; margin: 0 0 .15rem; }
   article h3 .w { font-weight: 400; color: var(--muted); font-size: .9rem; margin-left: .5rem; }
   .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0 .9rem; }
@@ -157,13 +175,16 @@
 </head>
 <body>
 <main>
-  <h1>CDN</h1>
-  <p class="lead">一个半开放的静态资源 CDN，目前收录两套按需加载的中文字体，按原样提供给需要的人。</p>
+  <h1 class="brand"><img src="cdn.svg" alt="" class="logo">CDN</h1>
+  <p class="lead">一个半开放的静态资源 CDN，收录按需加载的字体与每日图片，按原样提供给需要的人。</p>
 
   <!-- 新增分类：加一个 .tab 和一个对应 id 的 .panel；非首个 .panel 要加 hidden -->
   <div class="tabs" role="tablist" aria-label="资源分类">
     <button class="tab" role="tab" id="tab-font" aria-controls="panel-font" aria-selected="true" tabindex="0">
       字体<span class="count">2</span>
+    </button>
+    <button class="tab" role="tab" id="tab-image" aria-controls="panel-image" aria-selected="false" tabindex="-1">
+      图片<span class="count">1</span>
     </button>
   </div>
 
@@ -213,6 +234,29 @@ code, pre {
     </p>
   </section>
 
+  <section class="panel" id="panel-image" role="tabpanel" aria-labelledby="tab-image" tabindex="0" hidden>
+    <h2 class="sr-only">图片</h2>
+
+    <article class="card">
+      <h3>必应每日图片<span class="w">每日同步 · 1920 × 1080</span></h3>
+      <div class="tags">
+        <span class="tag">每日更新</span>
+        <span class="tag">跳转</span>
+        <span class="tag">JPG</span>
+      </div>
+      <p>GitHub Actions 每天把必应首页壁纸同步到本仓库，打开 <code>/bing</code> 会直接跳转到当天图片。</p>
+      <a class="preview" href="/bing" aria-label="打开今日必应图片">
+        <img id="bing-img" src="bing/today.jpg" alt="今日必应图片" loading="lazy">
+      </a>
+      <p class="meta" id="bing-meta">加载中…</p>
+      <pre><code>&lt;a href="https://cdn.life/bing"&gt;今日必应图片&lt;/a&gt;
+
+&lt;!-- 图片直链，可直接当 img 用 --&gt;
+https://cdn.life/bing/today.jpg</code></pre>
+      <p class="files">路由：<a href="/bing">/bing</a> · 元数据：<a href="bing/latest.json">bing/latest.json</a></p>
+    </article>
+  </section>
+
   <footer>
     仓库：<a href="https://github.com/naodedan/cdn">github.com/naodedan/cdn</a> ·
     字体版权归原作者所有，请遵循各自的许可证（Maple Mono 为 SIL OFL 1.1）。
@@ -260,6 +304,22 @@ code, pre {
       return t.getAttribute('aria-controls') === 'panel-' + fromHash;
     })[0];
     select(target || tabs[0], false);
+  })();
+
+  (function () {
+    var box = document.getElementById('bing-meta');
+    var shot = document.getElementById('bing-img');
+    if (!box) return;
+    if (shot) {
+      if (shot.complete && shot.naturalWidth === 0) shot.parentNode.hidden = true;
+      shot.addEventListener('error', function () { shot.parentNode.hidden = true; });
+    }
+    fetch('bing/latest.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (m) {
+        if (m) box.textContent = m.date + ' · ' + m.title + ' · ' + m.copyright;
+      })
+      .catch(function () { box.textContent = '暂无图片数据'; });
   })();
 </script>
 </body>
