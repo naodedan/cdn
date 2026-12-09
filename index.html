@@ -81,12 +81,14 @@
   }
   .panel {
     margin-top: 1.5rem;
-    padding: 1.75rem 1.75rem 1.25rem;
+  }
+  .card {
+    padding: 1.6rem 1.75rem;
     border: 1px solid var(--line);
     border-radius: 10px;
+    margin-bottom: 1rem;
   }
-  article { margin-bottom: 2.75rem; }
-  article:last-of-type { margin-bottom: 2rem; }
+  .card:last-of-type { margin-bottom: 1.25rem; }
   article h3 { font-size: 1.15rem; margin: 0 0 .15rem; }
   article h3 .w { font-weight: 400; color: var(--muted); font-size: .9rem; margin-left: .5rem; }
   .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0 .9rem; }
@@ -147,7 +149,7 @@
   @media (max-width: 560px) {
     body { padding: 2.5rem 1rem 4rem; }
     h1 { font-size: 1.6rem; }
-    .panel { padding: 1.35rem 1.1rem 1rem; }
+    .card { padding: 1.35rem 1.15rem; }
     .sample { font-size: 1.05rem; }
     pre { font-size: .78rem; }
   }
@@ -168,7 +170,7 @@
   <section class="panel" id="panel-font" role="tabpanel" aria-labelledby="tab-font" tabindex="0">
     <h2 class="sr-only">字体</h2>
 
-    <article>
+    <article class="card">
       <h3>WenYuan Sans SC<span class="w">文渊黑体</span></h3>
       <div class="tags">
         <span class="tag">中文黑体</span>
@@ -186,7 +188,7 @@ body {
       <p class="files">目录：<a href="font/WenYuanSansSC-Regular/">font/WenYuanSansSC-Regular/</a> · <a href="font/WenYuanSansSC-Regular/index.html">预览</a> · 约 7.1 MB</p>
     </article>
 
-    <article>
+    <article class="card">
       <h3>Maple Mono NF CN<span class="w">等宽 · 含中文 · Nerd Font</span></h3>
       <div class="tags">
         <span class="tag">等宽编程字体</span>
