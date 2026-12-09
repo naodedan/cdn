@@ -7,6 +7,7 @@
 <link rel="icon" type="image/svg+xml" href="cdn.svg">
 <link rel="stylesheet" href="font/WenYuanSansSC-Regular/result.css">
 <link rel="stylesheet" href="font/MapleMono-NF-CN-Regular/result.css">
+<link rel="stylesheet" href="font/SarasaMonoSC-Regular/result.css">
 <style>
   :root {
     --bg: #fafaf9;
@@ -100,6 +101,7 @@
     overflow: hidden;
     background: var(--code-bg);
   }
+  .preview[hidden] { display: none; }
   .preview img {
     display: block;
     width: 100%;
@@ -159,6 +161,7 @@
     overflow-x: auto;
   }
   .sample .m { font-family: "Maple Mono NF CN", ui-monospace, monospace; font-size: 1.05rem; }
+  .sample .s { font-family: "Sarasa Mono SC", ui-monospace, monospace; font-size: 1.05rem; }
   footer {
     margin-top: 4rem; padding-top: 1.5rem;
     border-top: 1px solid var(--line);
@@ -237,7 +240,7 @@ code, pre {
         <span class="tag">v1.0.44</span>
       </div>
       <p>更纱黑体等宽版，由 Iosevka 与思源黑体组合而成，切成 258 个 woff2 分片，适合中英混排的代码与终端。</p>
-      <div class="sample"><span class="m">const 字体 = "更纱黑体"; // 0123456789</span></div>
+      <div class="sample"><span class="s">const 字体 = "更纱黑体"; // 0123456789</span></div>
       <pre><code>&lt;link rel="stylesheet" href="https://cdn.life/font/SarasaMonoSC-Regular/result.css"&gt;
 
 code, pre {
