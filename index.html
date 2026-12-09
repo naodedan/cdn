@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CDN · 静态资源目录</title>
 <link rel="stylesheet" href="font/WenYuanSansSC-Regular/result.css">
+<link rel="stylesheet" href="font/MapleMono-NF-CN-Regular/result.css">
 <style>
   :root {
     --bg: #fafaf9;
@@ -46,10 +47,10 @@
     border-bottom: 1px solid var(--line);
     font-weight: 500;
   }
-  article { margin-bottom: 2.75rem; }
-  article h3 { font-size: 1.15rem; margin: 0 0 .25rem; }
+  article { margin-bottom: 3rem; }
+  article h3 { font-size: 1.15rem; margin: 0 0 .15rem; }
   article h3 .w { font-weight: 400; color: var(--muted); font-size: .9rem; margin-left: .5rem; }
-  .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0 .9rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0 .9rem; }
   .tag {
     font-size: .75rem; color: var(--muted);
     border: 1px solid var(--line); border-radius: 999px;
@@ -78,6 +79,25 @@
   a:hover { text-decoration: underline; }
   .files { font-size: .85rem; color: var(--muted); }
   .files a { font-family: "Maple Mono NF CN", ui-monospace, Consolas, monospace; font-size: .9em; }
+  .note {
+    margin: 1.5rem 0 0;
+    padding: .85rem 1rem;
+    border-left: 2px solid var(--accent);
+    background: var(--code-bg);
+    border-radius: 0 6px 6px 0;
+    font-size: .88rem;
+    color: var(--muted);
+  }
+  .sample {
+    margin: .9rem 0 .2rem;
+    padding: .7rem 0;
+    border-top: 1px dashed var(--line);
+    border-bottom: 1px dashed var(--line);
+    font-size: 1.25rem;
+    white-space: nowrap;
+    overflow-x: auto;
+  }
+  .sample .m { font-family: "Maple Mono NF CN", ui-monospace, monospace; font-size: 1.05rem; }
   footer {
     margin-top: 4rem; padding-top: 1.5rem;
     border-top: 1px solid var(--line);
@@ -88,7 +108,7 @@
 <body>
 <main>
   <h1>CDN</h1>
-  <p class="lead">一个半开放的静态资源 CDN，目前收录字体资源，按原样提供给需要的人。</p>
+  <p class="lead">一个半开放的静态资源 CDN，目前收录两套按需加载的中文字体，按原样提供给需要的人。</p>
 
   <h2>字体 / font</h2>
 
@@ -97,30 +117,42 @@
     <div class="tags">
       <span class="tag">中文黑体</span>
       <span class="tag">woff2 分片</span>
-      <span class="tag">400</span>
-      <span class="tag">按需加载</span>
+      <span class="tag">Regular 400</span>
+      <span class="tag">v1.110</span>
     </div>
-    <p>使用 <code>cn-font-split</code> 切割的中文字体，浏览器只会下载页面实际用到的字符分片，适合网页直接引用。</p>
+    <p>文渊黑体，用 <code>cn-font-split</code> 切成 191 个 woff2 分片。浏览器只下载页面实际用到的字符，适合正文和界面。</p>
+    <div class="sample">半开放 CDN · 文渊黑体示例 0123456789</div>
     <pre><code>&lt;link rel="stylesheet" href="https://cdn.life/font/WenYuanSansSC-Regular/result.css"&gt;
 
 body {
   font-family: "WenYuan Sans SC", sans-serif;
 }</code></pre>
-    <p class="files">目录：<a href="font/WenYuanSansSC-Regular/">font/WenYuanSansSC-Regular/</a>（result.css + woff2 分片）</p>
+    <p class="files">目录：<a href="font/WenYuanSansSC-Regular/">font/WenYuanSansSC-Regular/</a> · 约 7.1 MB</p>
   </article>
 
   <article>
-    <h3>Maple Mono NF CN<span class="w">等宽 · Nerd Font · 含中文</span></h3>
+    <h3>Maple Mono NF CN<span class="w">等宽 · 含中文 · Nerd Font</span></h3>
     <div class="tags">
       <span class="tag">等宽编程字体</span>
-      <span class="tag">Nerd Font</span>
-      <span class="tag">16 字重</span>
-      <span class="tag">TTF 全量</span>
+      <span class="tag">中文</span>
+      <span class="tag">Nerd Font 3.4</span>
+      <span class="tag">Regular 400</span>
+      <span class="tag">v7.900</span>
     </div>
-    <p>Maple Mono 的中文 Nerd Font 版本，含 Thin 到 ExtraBold 的 8 个常规字重及对应斜体，单个文件约 20&nbsp;MB，建议下载后本地安装，而不是用于网页。</p>
-    <pre><code>font-family: "Maple Mono NF CN", monospace;</code></pre>
-    <p class="files">目录：<a href="font/MapleMono-NF-CN/">font/MapleMono-NF-CN/</a>（如 <a href="font/MapleMono-NF-CN/MapleMono-NF-CN-Regular.ttf">MapleMono-NF-CN-Regular.ttf</a>）</p>
+    <p>Maple Mono 的中文 Nerd Font 版本，同样切成 254 个 woff2 分片，可直接用于网页代码块，也可整包下载后本地安装。</p>
+    <div class="sample"><span class="m">const cdn = "cdn.life"; // 0123456789 → λ ✓</span></div>
+    <pre><code>&lt;link rel="stylesheet" href="https://cdn.life/font/MapleMono-NF-CN-Regular/result.css"&gt;
+
+code, pre {
+  font-family: "Maple Mono NF CN", monospace;
+}</code></pre>
+    <p class="files">目录：<a href="font/MapleMono-NF-CN-Regular/">font/MapleMono-NF-CN-Regular/</a> · 约 10.9 MB</p>
   </article>
+
+  <p class="note">
+    两套字体都通过 <code>result.css</code> 内的相对路径引用同目录的 woff2，引用时需保留整个目录结构；
+    目前均只提供 Regular 400 一个字重。
+  </p>
 
   <footer>
     仓库：<a href="https://github.com/naodedan/cdn">github.com/naodedan/cdn</a> ·
