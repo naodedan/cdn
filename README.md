@@ -12,6 +12,10 @@
 
 两个目录结构相同：`result.css` 描述所有分片，配合同目录下的 `.woff2` 使用。
 
+每个目录还附带 `cn-font-split` 生成的报告页 `index.html`，可查看分片大小与字符覆盖：
+[文渊预览](https://cdn.life/font/WenYuanSansSC-Regular/index.html) ·
+[Maple 预览](https://cdn.life/font/MapleMono-NF-CN-Regular/index.html)。
+
 ## 引用
 
 引入对应的 `result.css`，再用字体名即可，浏览器会按 `unicode-range` 只加载用到的字符分片：
