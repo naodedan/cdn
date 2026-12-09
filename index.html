@@ -121,7 +121,7 @@
   .card-body { padding: 1.2rem 1.5rem 1.5rem; }
   .preview {
     display: block;
-    margin: 1rem 0 .5rem;
+    margin: 0 0 .5rem;
     border: 1px solid var(--line);
     border-radius: 8px;
     overflow: hidden;
@@ -137,12 +137,6 @@
   .meta { font-size: .85rem; color: var(--muted); margin-bottom: 1rem; }
   h3 { font-size: 1.15rem; margin: 0; }
   h3 .w { font-weight: 400; color: var(--muted); font-size: .9rem; margin-left: .5rem; }
-  .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0 .9rem; }
-  .tag {
-    font-size: .75rem; color: var(--muted);
-    border: 1px solid var(--line); border-radius: 999px;
-    padding: .05rem .6rem;
-  }
   p { margin: .5rem 0; }
   code {
     font-family: "Maple Mono NF CN", ui-monospace, Consolas, monospace;
@@ -178,10 +172,11 @@
     color: var(--muted);
   }
   .sample {
-    margin: .9rem 0 .2rem;
-    padding: .7rem 0;
-    border-top: 1px dashed var(--line);
-    border-bottom: 1px dashed var(--line);
+    margin: 0 0 1rem;
+    padding: .9rem 1rem;
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
     font-size: 1.25rem;
     white-space: nowrap;
     overflow-x: auto;
@@ -222,16 +217,9 @@
     <h2 class="sr-only">字体</h2>
 
     <details class="card">
-      <summary><h3>WenYuan Sans SC<span class="w">文渊黑体</span></h3></summary>
+      <summary><h3>WenYuan Sans SC<span class="w">文渊黑体 · Regular 400 · v1.110</span></h3></summary>
       <div class="card-body">
-      <div class="tags">
-        <span class="tag">中文黑体</span>
-        <span class="tag">woff2 分片</span>
-        <span class="tag">Regular 400</span>
-        <span class="tag">v1.110</span>
-      </div>
-      <p>文渊黑体，用 <code>cn-font-split</code> 切成 191 个 woff2 分片。浏览器只下载页面实际用到的字符，适合正文和界面。</p>
-      <div class="sample">文渊黑体示例 0123456789</div>
+      <div class="sample">永和九年，岁在癸丑，暮春之初。0123456789</div>
       <pre><code>&lt;link rel="stylesheet" href="https://cdn.life/font/WenYuanSansSC-Regular/result.css"&gt;
 
 body {
@@ -242,16 +230,8 @@ body {
     </details>
 
     <details class="card">
-      <summary><h3>Maple Mono NF CN<span class="w">等宽 · 含中文 · Nerd Font</span></h3></summary>
+      <summary><h3>Maple Mono NF CN<span class="w">等宽 · 中文 · Nerd Font 3.4 · v7.900</span></h3></summary>
       <div class="card-body">
-      <div class="tags">
-        <span class="tag">等宽编程字体</span>
-        <span class="tag">中文</span>
-        <span class="tag">Nerd Font 3.4</span>
-        <span class="tag">Regular 400</span>
-        <span class="tag">v7.900</span>
-      </div>
-      <p>Maple Mono 的中文 Nerd Font 版本，同样切成 254 个 woff2 分片，可直接用于网页代码块，也可整包下载后本地安装。</p>
       <div class="sample"><span class="m">const cdn = "cdn.life"; // 0123456789 → λ ✓</span></div>
       <pre><code>&lt;link rel="stylesheet" href="https://cdn.life/font/MapleMono-NF-CN-Regular/result.css"&gt;
 
@@ -263,15 +243,8 @@ code, pre {
     </details>
 
     <details class="card">
-      <summary><h3>Sarasa Mono SC<span class="w">更纱黑体 · 等宽</span></h3></summary>
+      <summary><h3>Sarasa Mono SC<span class="w">更纱黑体 · 等宽 · Regular 400 · v1.0.44</span></h3></summary>
       <div class="card-body">
-      <div class="tags">
-        <span class="tag">等宽编程字体</span>
-        <span class="tag">简体中文</span>
-        <span class="tag">Regular 400</span>
-        <span class="tag">v1.0.44</span>
-      </div>
-      <p>更纱黑体等宽版，由 Iosevka 与思源黑体组合而成，切成 258 个 woff2 分片，适合中英混排的代码与终端。</p>
       <div class="sample"><span class="s">const 字体 = "更纱黑体"; // 0123456789</span></div>
       <pre><code>&lt;link rel="stylesheet" href="https://cdn.life/font/SarasaMonoSC-Regular/result.css"&gt;
 
@@ -283,8 +256,7 @@ code, pre {
     </details>
 
     <p class="note">
-      三套字体都通过 <code>result.css</code> 内的相对路径引用同目录的 woff2，引用时需保留整个目录结构；
-      目前均只提供 Regular 400 一个字重。
+      引用时需保留整个 <code>font/字体名/</code> 目录结构，<code>result.css</code> 内是相对路径。
     </p>
   </section>
 
@@ -292,14 +264,8 @@ code, pre {
     <h2 class="sr-only">图片</h2>
 
     <details class="card">
-      <summary><h3>必应每日图片<span class="w">每日同步 · 1920 × 1080</span></h3></summary>
+      <summary><h3>必应每日图片<span class="w">每日同步 · 1920 × 1080 · JPG</span></h3></summary>
       <div class="card-body">
-      <div class="tags">
-        <span class="tag">每日更新</span>
-        <span class="tag">跳转</span>
-        <span class="tag">JPG</span>
-      </div>
-      <p>GitHub Actions 每天把必应首页壁纸同步到本仓库，打开 <code>/bing</code> 会直接跳转到当天图片。</p>
       <a class="preview" href="/bing" aria-label="打开今日必应图片">
         <img id="bing-img" src="bing/today.jpg" alt="今日必应图片" loading="lazy">
       </a>
