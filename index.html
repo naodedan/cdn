@@ -1,1 +1,131 @@
-这里将来会是一个目录，但是暂时没有任何内容。
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CDN · 静态资源目录</title>
+<link rel="stylesheet" href="font/WenYuanSansSC-Regular/result.css">
+<style>
+  :root {
+    --bg: #fafaf9;
+    --fg: #1c1c1a;
+    --muted: #6b6b66;
+    --line: #e6e5e1;
+    --code-bg: #f2f1ee;
+    --accent: #2f6f4f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17181a;
+      --fg: #e8e7e4;
+      --muted: #9a9a95;
+      --line: #2c2d30;
+      --code-bg: #212225;
+      --accent: #7fc4a1;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 4rem 1.5rem 6rem;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "WenYuan Sans SC", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+    line-height: 1.7;
+  }
+  main { max-width: 46rem; margin: 0 auto; }
+  h1 { font-size: 1.9rem; margin: 0 0 .4rem; letter-spacing: .02em; }
+  .lead { color: var(--muted); margin: 0 0 3rem; }
+  h2 {
+    font-size: .8rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 3rem 0 1.25rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--line);
+    font-weight: 500;
+  }
+  article { margin-bottom: 2.75rem; }
+  article h3 { font-size: 1.15rem; margin: 0 0 .25rem; }
+  article h3 .w { font-weight: 400; color: var(--muted); font-size: .9rem; margin-left: .5rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0 .9rem; }
+  .tag {
+    font-size: .75rem; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: .05rem .6rem;
+  }
+  p { margin: .5rem 0; }
+  code {
+    font-family: "Maple Mono NF CN", ui-monospace, Consolas, monospace;
+    font-size: .85em;
+    background: var(--code-bg);
+    padding: .12em .35em;
+    border-radius: 4px;
+  }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: .9rem 1rem;
+    overflow-x: auto;
+    font-size: .82rem;
+    line-height: 1.65;
+    margin: .75rem 0;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .files { font-size: .85rem; color: var(--muted); }
+  .files a { font-family: "Maple Mono NF CN", ui-monospace, Consolas, monospace; font-size: .9em; }
+  footer {
+    margin-top: 4rem; padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: .85rem; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>CDN</h1>
+  <p class="lead">一个半开放的静态资源 CDN，目前收录字体资源，按原样提供给需要的人。</p>
+
+  <h2>字体 / font</h2>
+
+  <article>
+    <h3>WenYuan Sans SC<span class="w">文渊黑体</span></h3>
+    <div class="tags">
+      <span class="tag">中文黑体</span>
+      <span class="tag">woff2 分片</span>
+      <span class="tag">400</span>
+      <span class="tag">按需加载</span>
+    </div>
+    <p>使用 <code>cn-font-split</code> 切割的中文字体，浏览器只会下载页面实际用到的字符分片，适合网页直接引用。</p>
+    <pre><code>&lt;link rel="stylesheet" href="https://cdn.life/font/WenYuanSansSC-Regular/result.css"&gt;
+
+body {
+  font-family: "WenYuan Sans SC", sans-serif;
+}</code></pre>
+    <p class="files">目录：<a href="font/WenYuanSansSC-Regular/">font/WenYuanSansSC-Regular/</a>（result.css + woff2 分片）</p>
+  </article>
+
+  <article>
+    <h3>Maple Mono NF CN<span class="w">等宽 · Nerd Font · 含中文</span></h3>
+    <div class="tags">
+      <span class="tag">等宽编程字体</span>
+      <span class="tag">Nerd Font</span>
+      <span class="tag">16 字重</span>
+      <span class="tag">TTF 全量</span>
+    </div>
+    <p>Maple Mono 的中文 Nerd Font 版本，含 Thin 到 ExtraBold 的 8 个常规字重及对应斜体，单个文件约 20&nbsp;MB，建议下载后本地安装，而不是用于网页。</p>
+    <pre><code>font-family: "Maple Mono NF CN", monospace;</code></pre>
+    <p class="files">目录：<a href="font/MapleMono-NF-CN/">font/MapleMono-NF-CN/</a>（如 <a href="font/MapleMono-NF-CN/MapleMono-NF-CN-Regular.ttf">MapleMono-NF-CN-Regular.ttf</a>）</p>
+  </article>
+
+  <footer>
+    仓库：<a href="https://github.com/naodedan/cdn">github.com/naodedan/cdn</a> ·
+    字体版权归原作者所有，请遵循各自的许可证（Maple Mono 为 SIL OFL 1.1）。
+  </footer>
+</main>
+</body>
+</html>
