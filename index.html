@@ -94,8 +94,8 @@
   .card:last-of-type { margin-bottom: 1.25rem; }
   .card > summary {
     display: flex;
-    align-items: baseline;
-    gap: .5rem;
+    align-items: center;
+    gap: .65rem;
     list-style: none;
     cursor: pointer;
     padding: 1.05rem 1.5rem;
@@ -103,14 +103,16 @@
   }
   .card > summary::-webkit-details-marker { display: none; }
   .card > summary::before {
-    content: "▸";
+    content: "";
     flex: 0 0 auto;
-    font-size: .8rem;
-    color: var(--muted);
-    transition: transform .15s ease;
-    transform-origin: center;
+    width: .8rem;
+    height: .72rem;
+    background-color: var(--muted);
+    -webkit-mask: url("cdn.svg") center / contain no-repeat;
+    mask: url("cdn.svg") center / contain no-repeat;
+    transition: transform .18s ease;
   }
-  .card[open] > summary::before { transform: rotate(90deg); }
+  .card[open] > summary::before { transform: rotate(180deg); }
   .card[open] > summary {
     border-bottom: 1px solid var(--line);
     border-radius: 10px 10px 0 0;
