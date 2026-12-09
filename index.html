@@ -26,6 +26,13 @@
     }
   }
   * { box-sizing: border-box; }
+  @font-face {
+    font-family: "mononoki";
+    src: url("font/mononoki-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
   *, *::before, *::after {
     font-family: "WenYuan Sans SC", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
   }
@@ -124,12 +131,14 @@
   h3 .w { font-weight: 400; color: var(--muted); font-size: .9rem; margin-left: .5rem; }
   p { margin: .5rem 0; }
   code {
+    font-family: "mononoki", "WenYuan Sans SC", ui-monospace, monospace;
     font-size: .85em;
     background: var(--code-bg);
     padding: .12em .35em;
     border-radius: 4px;
   }
   pre {
+    font-family: "mononoki", "WenYuan Sans SC", ui-monospace, monospace;
     background: var(--code-bg);
     border: 1px solid var(--line);
     border-radius: 8px;
