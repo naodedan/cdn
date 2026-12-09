@@ -11,7 +11,6 @@
 | `font/MapleMono-NF-CN-Regular/` | Maple Mono NF CN（含中文与 Nerd Font） | 400 | 7.900 | 254 个 woff2，约 10.9 MB |
 | `font/SarasaMonoSC-Regular/` | Sarasa Mono SC（更纱黑体等宽） | 400 | 1.0.44 | 258 个 woff2，约 15.5 MB |
 | `font/GoogleSansCode-Mono/` | Google Sans Code（等宽，可变字重） | 300–800 | 7.001 | 2 个 woff2（正体 + 斜体），约 191 KB |
-| `font/mononoki-Regular.woff2` | mononoki（本站自用，不对外提供） | 400 | — | 单个 woff2 |
 
 前三个目录结构相同：`result.css` 描述所有分片，配合同目录下的 `.woff2` 使用。
 `GoogleSansCode-Mono/` 是整字库单文件，同样通过 `result.css` 引用，只是不分片。
@@ -67,11 +66,14 @@ Google Sans Code 只覆盖拉丁字符，中英文混排时中文会自动回退
 
 ## 许可
 
-字体版权归原作者所有，使用请遵循各自许可证：
+字体版权归原作者所有，四套字体均以 SIL Open Font License 1.1 授权，许可证全文随字体放在各自目录下：
 
-- Maple Mono — SIL Open Font License 1.1，许可证见 `font/MapleMono-NF-CN-Regular/LICENSE.txt`
-- WenYuan Sans SC — 见其[上游仓库](https://github.com/takushun-wu/WenYuanFonts)的许可说明
-- Sarasa Mono SC — 更纱黑体项目，基于 Iosevka、思源黑体等 OFL 字体，见[上游仓库](https://github.com/be5invis/Sarasa-Gothic)
-- Google Sans Code — SIL Open Font License 1.1，许可证见 `font/GoogleSansCode-Mono/LICENSE.txt`，上游 [github.com/googlefonts/googlesans-code](https://github.com/googlefonts/googlesans-code)
+| 字体 | 授权 | 版权 | 许可证文件 |
+| --- | --- | --- | --- |
+| WenYuan Sans SC | SIL OFL 1.1，保留字体名 WenYuan Sans / 文渊黑体 | © 2024-2026 Takushun Wu | `font/WenYuanSansSC-Regular/LICENSE.txt` |
+| Maple Mono NF CN | SIL OFL 1.1 | © 2022 The Maple Mono Project Authors | `font/MapleMono-NF-CN-Regular/LICENSE.txt` |
+| Sarasa Mono SC | SIL OFL 1.1 | © 2015-2025 Renzhi Li，部分 © Inter / Adobe / Google | `font/SarasaMonoSC-Regular/LICENSE.txt` |
+| Google Sans Code | SIL OFL 1.1 | © 2025 The Google Sans Code Project Authors | `font/GoogleSansCode-Mono/LICENSE.txt` |
 
-本仓库仅做分发，不对字体内容作任何修改或授权。
+OFL 允许自由使用、修改与再分发（含商用），但要求：不得单独售卖字体文件、再分发时随附本许可证、
+修改后的衍生字体不得继续使用原保留字体名。本仓库仅做原样分发，不对字体内容作任何修改或授权。
