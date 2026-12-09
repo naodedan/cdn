@@ -36,18 +36,57 @@
   }
   main { max-width: 46rem; margin: 0 auto; }
   h1 { font-size: 1.9rem; margin: 0 0 .4rem; letter-spacing: .02em; }
-  .lead { color: var(--muted); margin: 0 0 3rem; }
-  h2 {
-    font-size: .8rem;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 3rem 0 1.25rem;
-    padding-bottom: .5rem;
+  .lead { color: var(--muted); margin: 0 0 2.5rem; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px;
+    padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .tabs {
+    display: flex;
+    gap: 1.5rem;
+    margin: 0;
     border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    appearance: none;
+    font: inherit;
+    font-size: .92rem;
+    line-height: 1.4;
+    padding: .55rem 0 .6rem;
+    margin-bottom: -1px;
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab:hover { color: var(--fg); }
+  .tab[aria-selected="true"] {
+    color: var(--fg);
+    border-bottom-color: var(--accent);
     font-weight: 500;
   }
-  article { margin-bottom: 3rem; }
+  .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  .tab .count {
+    margin-left: .4rem;
+    font-size: .75rem;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .panel {
+    margin-top: 1.5rem;
+    padding: 1.75rem 1.75rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  article { margin-bottom: 2.75rem; }
+  article:last-of-type { margin-bottom: 2rem; }
   article h3 { font-size: 1.15rem; margin: 0 0 .15rem; }
   article h3 .w { font-weight: 400; color: var(--muted); font-size: .9rem; margin-left: .5rem; }
   .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0 .9rem; }
@@ -73,6 +112,8 @@
     font-size: .82rem;
     line-height: 1.65;
     margin: .75rem 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
   pre code { background: none; padding: 0; font-size: inherit; }
   a { color: var(--accent); text-decoration: none; }
@@ -103,6 +144,13 @@
     border-top: 1px solid var(--line);
     font-size: .85rem; color: var(--muted);
   }
+  @media (max-width: 560px) {
+    body { padding: 2.5rem 1rem 4rem; }
+    h1 { font-size: 1.6rem; }
+    .panel { padding: 1.35rem 1.1rem 1rem; }
+    .sample { font-size: 1.05rem; }
+    pre { font-size: .78rem; }
+  }
 </style>
 </head>
 <body>
@@ -110,54 +158,107 @@
   <h1>CDN</h1>
   <p class="lead">一个半开放的静态资源 CDN，目前收录两套按需加载的中文字体，按原样提供给需要的人。</p>
 
-  <h2>字体 / font</h2>
+  <!-- 新增分类：加一个 .tab 和一个对应 id 的 .panel；非首个 .panel 要加 hidden -->
+  <div class="tabs" role="tablist" aria-label="资源分类">
+    <button class="tab" role="tab" id="tab-font" aria-controls="panel-font" aria-selected="true" tabindex="0">
+      字体<span class="count">2</span>
+    </button>
+  </div>
 
-  <article>
-    <h3>WenYuan Sans SC<span class="w">文渊黑体</span></h3>
-    <div class="tags">
-      <span class="tag">中文黑体</span>
-      <span class="tag">woff2 分片</span>
-      <span class="tag">Regular 400</span>
-      <span class="tag">v1.110</span>
-    </div>
-    <p>文渊黑体，用 <code>cn-font-split</code> 切成 191 个 woff2 分片。浏览器只下载页面实际用到的字符，适合正文和界面。</p>
-    <div class="sample">半开放 CDN · 文渊黑体示例 0123456789</div>
-    <pre><code>&lt;link rel="stylesheet" href="https://cdn.life/font/WenYuanSansSC-Regular/result.css"&gt;
+  <section class="panel" id="panel-font" role="tabpanel" aria-labelledby="tab-font" tabindex="0">
+    <h2 class="sr-only">字体</h2>
+
+    <article>
+      <h3>WenYuan Sans SC<span class="w">文渊黑体</span></h3>
+      <div class="tags">
+        <span class="tag">中文黑体</span>
+        <span class="tag">woff2 分片</span>
+        <span class="tag">Regular 400</span>
+        <span class="tag">v1.110</span>
+      </div>
+      <p>文渊黑体，用 <code>cn-font-split</code> 切成 191 个 woff2 分片。浏览器只下载页面实际用到的字符，适合正文和界面。</p>
+      <div class="sample">半开放 CDN · 文渊黑体示例 0123456789</div>
+      <pre><code>&lt;link rel="stylesheet" href="https://cdn.life/font/WenYuanSansSC-Regular/result.css"&gt;
 
 body {
   font-family: "WenYuan Sans SC", sans-serif;
 }</code></pre>
-    <p class="files">目录：<a href="font/WenYuanSansSC-Regular/">font/WenYuanSansSC-Regular/</a> · <a href="font/WenYuanSansSC-Regular/index.html">预览</a> · 约 7.1 MB</p>
-  </article>
+      <p class="files">目录：<a href="font/WenYuanSansSC-Regular/">font/WenYuanSansSC-Regular/</a> · <a href="font/WenYuanSansSC-Regular/index.html">预览</a> · 约 7.1 MB</p>
+    </article>
 
-  <article>
-    <h3>Maple Mono NF CN<span class="w">等宽 · 含中文 · Nerd Font</span></h3>
-    <div class="tags">
-      <span class="tag">等宽编程字体</span>
-      <span class="tag">中文</span>
-      <span class="tag">Nerd Font 3.4</span>
-      <span class="tag">Regular 400</span>
-      <span class="tag">v7.900</span>
-    </div>
-    <p>Maple Mono 的中文 Nerd Font 版本，同样切成 254 个 woff2 分片，可直接用于网页代码块，也可整包下载后本地安装。</p>
-    <div class="sample"><span class="m">const cdn = "cdn.life"; // 0123456789 → λ ✓</span></div>
-    <pre><code>&lt;link rel="stylesheet" href="https://cdn.life/font/MapleMono-NF-CN-Regular/result.css"&gt;
+    <article>
+      <h3>Maple Mono NF CN<span class="w">等宽 · 含中文 · Nerd Font</span></h3>
+      <div class="tags">
+        <span class="tag">等宽编程字体</span>
+        <span class="tag">中文</span>
+        <span class="tag">Nerd Font 3.4</span>
+        <span class="tag">Regular 400</span>
+        <span class="tag">v7.900</span>
+      </div>
+      <p>Maple Mono 的中文 Nerd Font 版本，同样切成 254 个 woff2 分片，可直接用于网页代码块，也可整包下载后本地安装。</p>
+      <div class="sample"><span class="m">const cdn = "cdn.life"; // 0123456789 → λ ✓</span></div>
+      <pre><code>&lt;link rel="stylesheet" href="https://cdn.life/font/MapleMono-NF-CN-Regular/result.css"&gt;
 
 code, pre {
   font-family: "Maple Mono NF CN", monospace;
 }</code></pre>
-    <p class="files">目录：<a href="font/MapleMono-NF-CN-Regular/">font/MapleMono-NF-CN-Regular/</a> · <a href="font/MapleMono-NF-CN-Regular/index.html">预览</a> · 约 10.9 MB</p>
-  </article>
+      <p class="files">目录：<a href="font/MapleMono-NF-CN-Regular/">font/MapleMono-NF-CN-Regular/</a> · <a href="font/MapleMono-NF-CN-Regular/index.html">预览</a> · 约 10.9 MB</p>
+    </article>
 
-  <p class="note">
-    两套字体都通过 <code>result.css</code> 内的相对路径引用同目录的 woff2，引用时需保留整个目录结构；
-    目前均只提供 Regular 400 一个字重。
-  </p>
+    <p class="note">
+      两套字体都通过 <code>result.css</code> 内的相对路径引用同目录的 woff2，引用时需保留整个目录结构；
+      目前均只提供 Regular 400 一个字重。
+    </p>
+  </section>
 
   <footer>
     仓库：<a href="https://github.com/naodedan/cdn">github.com/naodedan/cdn</a> ·
     字体版权归原作者所有，请遵循各自的许可证（Maple Mono 为 SIL OFL 1.1）。
   </footer>
 </main>
+<script>
+  (function () {
+    var list = document.querySelector('[role="tablist"]');
+    if (!list) return;
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+
+    function select(tab, updateHash) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+      if (updateHash) {
+        var id = tab.getAttribute('aria-controls').replace(/^panel-/, '');
+        history.replaceState(null, '', '#' + id);
+      }
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () { select(tab, true); });
+      tab.addEventListener('keydown', function (e) {
+        var i = tabs.indexOf(tab);
+        var next = null;
+        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) {
+          e.preventDefault();
+          select(next, true);
+          next.focus();
+        }
+      });
+    });
+
+    var fromHash = location.hash.slice(1);
+    var target = tabs.filter(function (t) {
+      return t.getAttribute('aria-controls') === 'panel-' + fromHash;
+    })[0];
+    select(target || tabs[0], false);
+  })();
+</script>
 </body>
 </html>
