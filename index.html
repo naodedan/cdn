@@ -181,7 +181,7 @@
   <!-- 新增分类：加一个 .tab 和一个对应 id 的 .panel；非首个 .panel 要加 hidden -->
   <div class="tabs" role="tablist" aria-label="资源分类">
     <button class="tab" role="tab" id="tab-font" aria-controls="panel-font" aria-selected="true" tabindex="0">
-      字体<span class="count">2</span>
+      字体<span class="count">3</span>
     </button>
     <button class="tab" role="tab" id="tab-image" aria-controls="panel-image" aria-selected="false" tabindex="-1">
       图片<span class="count">1</span>
@@ -228,8 +228,26 @@ code, pre {
       <p class="files">目录：<a href="font/MapleMono-NF-CN-Regular/">font/MapleMono-NF-CN-Regular/</a> · <a href="font/MapleMono-NF-CN-Regular/index.html">预览</a> · 约 10.9 MB</p>
     </article>
 
+    <article class="card">
+      <h3>Sarasa Mono SC<span class="w">更纱黑体 · 等宽</span></h3>
+      <div class="tags">
+        <span class="tag">等宽编程字体</span>
+        <span class="tag">简体中文</span>
+        <span class="tag">Regular 400</span>
+        <span class="tag">v1.0.44</span>
+      </div>
+      <p>更纱黑体等宽版，由 Iosevka 与思源黑体组合而成，切成 258 个 woff2 分片，适合中英混排的代码与终端。</p>
+      <div class="sample"><span class="m">const 字体 = "更纱黑体"; // 0123456789</span></div>
+      <pre><code>&lt;link rel="stylesheet" href="https://cdn.life/font/SarasaMonoSC-Regular/result.css"&gt;
+
+code, pre {
+  font-family: "Sarasa Mono SC", monospace;
+}</code></pre>
+      <p class="files">目录：<a href="font/SarasaMonoSC-Regular/">font/SarasaMonoSC-Regular/</a> · <a href="font/SarasaMonoSC-Regular/index.html">预览</a> · 约 15.5 MB</p>
+    </article>
+
     <p class="note">
-      两套字体都通过 <code>result.css</code> 内的相对路径引用同目录的 woff2，引用时需保留整个目录结构；
+      三套字体都通过 <code>result.css</code> 内的相对路径引用同目录的 woff2，引用时需保留整个目录结构；
       目前均只提供 Regular 400 一个字重。
     </p>
   </section>

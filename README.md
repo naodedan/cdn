@@ -9,12 +9,14 @@
 | --- | --- | --- | --- | --- |
 | `font/WenYuanSansSC-Regular/` | WenYuan Sans SC（文渊黑体） | 400 | 1.110 | 191 个 woff2，约 7.1 MB |
 | `font/MapleMono-NF-CN-Regular/` | Maple Mono NF CN（含中文与 Nerd Font） | 400 | 7.900 | 254 个 woff2，约 10.9 MB |
+| `font/SarasaMonoSC-Regular/` | Sarasa Mono SC（更纱黑体等宽） | 400 | 1.0.44 | 258 个 woff2，约 15.5 MB |
 
 两个目录结构相同：`result.css` 描述所有分片，配合同目录下的 `.woff2` 使用。
 
 每个目录还附带 `cn-font-split` 生成的报告页 `index.html`，可查看分片大小与字符覆盖：
 [文渊预览](https://cdn.life/font/WenYuanSansSC-Regular/index.html) ·
-[Maple 预览](https://cdn.life/font/MapleMono-NF-CN-Regular/index.html)。
+[Maple 预览](https://cdn.life/font/MapleMono-NF-CN-Regular/index.html) ·
+[Sarasa 预览](https://cdn.life/font/SarasaMonoSC-Regular/index.html)。
 
 ## 引用
 
@@ -23,6 +25,7 @@
 ```html
 <link rel="stylesheet" href="https://cdn.life/font/WenYuanSansSC-Regular/result.css">
 <link rel="stylesheet" href="https://cdn.life/font/MapleMono-NF-CN-Regular/result.css">
+<link rel="stylesheet" href="https://cdn.life/font/SarasaMonoSC-Regular/result.css">
 ```
 
 ```css
@@ -31,7 +34,7 @@ body {
 }
 
 code, pre {
-  font-family: "Maple Mono NF CN", monospace;
+  font-family: "Maple Mono NF CN", "Sarasa Mono SC", monospace;
 }
 ```
 
@@ -60,5 +63,6 @@ code, pre {
 
 - Maple Mono — SIL Open Font License 1.1，许可证见 `font/MapleMono-NF-CN-Regular/LICENSE.txt`
 - WenYuan Sans SC — 见其[上游仓库](https://github.com/takushun-wu/WenYuanFonts)的许可说明
+- Sarasa Mono SC — 更纱黑体项目，基于 Iosevka、思源黑体等 OFL 字体，见[上游仓库](https://github.com/be5invis/Sarasa-Gothic)
 
 本仓库仅做分发，不对字体内容作任何修改或授权。
