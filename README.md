@@ -8,9 +8,21 @@
 ```text
 font/     字体，一套一个子目录，各自带 result.css 与许可证
 img/      图片，一项一个子目录或单文件（img/bing/ 为每日壁纸）
+js/       第三方前端脚本（js/mermaid/ 为 mermaid ESM 构建）
 cdn.svg   站点图标
 index.html 首页
 ```
+
+## 脚本
+
+`js/mermaid/` 是 mermaid 12.4.1 的官方 ESM 构建，原样搬运（入口 + 109 个按需加载的分块，source map 已剔除），约 5.4 MB。
+浏览器只会下载当前图表类型真正用到的那几个分块。
+
+```js
+const { default: mermaid } = await import('https://cdn.life/js/mermaid/mermaid.esm.min.mjs');
+```
+
+分块用相对路径引用，所以整个 `js/mermaid/` 目录必须一起托管，不能只拷贝入口文件。
 
 ## 字体
 

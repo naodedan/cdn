@@ -1,0 +1,4 @@
+mermaid 12.4.1
+from https://registry.npmjs.org/mermaid/-/mermaid-12.4.1.tgz
+dist/mermaid.esm.min.mjs + dist/chunks/mermaid.esm.min/*.mjs (109 个分块，.map 已剔除)
+
