@@ -16,17 +16,20 @@ index.html 首页
 
 | 路径 | 字体 | 字重 | 版本 | 分片 |
 | --- | --- | --- | --- | --- |
-| `font/SourceHanSansSC-Regular/` | Source Han Sans SC（思源黑体） | 400 | 2.005 | 228 个 woff2，约 9.1 MB |
+| `font/SourceHanSansSC/` | Source Han Sans SC（思源黑体，子集） | 250 / 300 / 350 / 400 / 500 / 700 / 900 | 2.005 | 七档字重共 534 个 woff2，约 14.5 MB |
 | `font/WenYuanSansSC-Regular/` | WenYuan Sans SC（文渊黑体） | 400 | 1.110 | 191 个 woff2，约 7.1 MB |
 | `font/MapleMono-NF-CN-Regular/` | Maple Mono NF CN（含中文与 Nerd Font） | 400 | 7.900 | 254 个 woff2，约 10.9 MB |
 | `font/SarasaMonoSC-Regular/` | Sarasa Mono SC（更纱黑体等宽） | 400 | 1.0.44 | 258 个 woff2，约 15.5 MB |
 | `font/GoogleSansCode-Mono/` | Google Sans Code（等宽，可变字重） | 300–800 | 7.001 | 2 个 woff2（正体 + 斜体），约 191 KB |
 
-前三个目录结构相同：`result.css` 描述所有分片，配合同目录下的 `.woff2` 使用。
+`font/SourceHanSansSC/` 是子集版：字符集为《现代汉语通用字表》7000 字 + ASCII + 常用中日标点与符号，共 7992 个字符，
+七档字重的 `@font-face` 合并在同一个 `result.css` 里，靠 `font-weight` 自动挑选，字重之外的字符会回退到系统字体。
+
+其余目录结构相同：`result.css` 描述所有分片，配合同目录下的 `.woff2` 使用。
 `GoogleSansCode-Mono/` 是整字库单文件，同样通过 `result.css` 引用，只是不分片。
 
 每个目录还附带 `cn-font-split` 生成的报告页 `index.html`，可查看分片大小与字符覆盖：
-[思源预览](https://cdn.life/font/SourceHanSansSC-Regular/index.html) ·
+
 [文渊预览](https://cdn.life/font/WenYuanSansSC-Regular/index.html) ·
 [Maple 预览](https://cdn.life/font/MapleMono-NF-CN-Regular/index.html) ·
 [Sarasa 预览](https://cdn.life/font/SarasaMonoSC-Regular/index.html)。
@@ -36,7 +39,7 @@ index.html 首页
 引入对应的 `result.css`，再用字体名即可，浏览器会按 `unicode-range` 只加载用到的字符分片：
 
 ```html
-<link rel="stylesheet" href="https://cdn.life/font/SourceHanSansSC-Regular/result.css">
+<link rel="stylesheet" href="https://cdn.life/font/SourceHanSansSC/result.css">
 <link rel="stylesheet" href="https://cdn.life/font/WenYuanSansSC-Regular/result.css">
 <link rel="stylesheet" href="https://cdn.life/font/MapleMono-NF-CN-Regular/result.css">
 <link rel="stylesheet" href="https://cdn.life/font/SarasaMonoSC-Regular/result.css">
@@ -85,7 +88,7 @@ Google Sans Code 只覆盖拉丁字符，中英文混排时中文会自动回退
 
 | 字体 | 授权 | 版权 | 许可证文件 |
 | --- | --- | --- | --- |
-| Source Han Sans SC | SIL OFL 1.1，保留字体名 Source | © 2014-2025 Adobe | `font/SourceHanSansSC-Regular/LICENSE.txt` |
+| Source Han Sans SC | SIL OFL 1.1，保留字体名 Source | © 2014-2025 Adobe | `font/SourceHanSansSC/LICENSE.txt` |
 | WenYuan Sans SC | SIL OFL 1.1，保留字体名 WenYuan Sans / 文渊黑体 | © 2024-2026 Takushun Wu | `font/WenYuanSansSC-Regular/LICENSE.txt` |
 | Maple Mono NF CN | SIL OFL 1.1 | © 2022 The Maple Mono Project Authors | `font/MapleMono-NF-CN-Regular/LICENSE.txt` |
 | Sarasa Mono SC | SIL OFL 1.1 | © 2015-2025 Renzhi Li，部分 © Inter / Adobe / Google | `font/SarasaMonoSC-Regular/LICENSE.txt` |
