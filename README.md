@@ -1,9 +1,18 @@
 # cdn
 
 个人维护的半开放静态资源 CDN，域名 [cdn.life](https://cdn.life)，通过 GitHub Pages 发布。
-目前收录按需加载的字体（`cn-font-split` 切片的 woff2）和必应每日图片，按原样提供，不保证长期可用。
+目前收录按需加载的字体（`cn-font-split` 切片的 woff2）和若干图片（必应每日壁纸等），按原样提供，不保证长期可用。
 
 ## 目录
+
+```text
+font/     字体，一套一个子目录，各自带 result.css 与许可证
+img/      图片，一项一个子目录或单文件（img/bing/ 为每日壁纸）
+cdn.svg   站点图标
+index.html 首页
+```
+
+## 字体
 
 | 路径 | 字体 | 字重 | 版本 | 分片 |
 | --- | --- | --- | --- | --- |
@@ -50,18 +59,21 @@ Google Sans Code 只覆盖拉丁字符，中英文混排时中文会自动回退
 
 ## 图片
 
-| 路由 | 内容 |
+图片统一放在 `img/` 下，每一项一个子目录或单文件。
+
+| 路径 | 内容 |
 | --- | --- |
-| [`https://cdn.life/bing`](https://cdn.life/bing) | 跳转到当天的必应壁纸 |
-| [`https://cdn.life/bing/today.jpg`](https://cdn.life/bing/today.jpg) | 当天壁纸直链（1920 × 1080），可直接放进 `<img>` |
-| [`https://cdn.life/bing/latest.json`](https://cdn.life/bing/latest.json) | 当天壁纸的日期、标题和版权信息 |
+| [`https://cdn.life/img/bing/`](https://cdn.life/img/bing/) | 跳转到当天的必应壁纸 |
+| [`https://cdn.life/img/bing/today.jpg`](https://cdn.life/img/bing/today.jpg) | 当天壁纸直链（1920 × 1080），可直接放进 `<img>` |
+| [`https://cdn.life/img/bing/latest.json`](https://cdn.life/img/bing/latest.json) | 当天壁纸的日期、标题和版权信息 |
+| [`https://cdn.life/img/qq-music-lite.webp`](https://cdn.life/img/qq-music-lite.webp) | QQ 音乐简洁版图标（WebP） |
 
 ```html
-<a href="https://cdn.life/bing">今日必应图片</a>
-<img src="https://cdn.life/bing/today.jpg" alt="今日必应图片">
+<a href="https://cdn.life/img/bing">今日必应图片</a>
+<img src="https://cdn.life/img/bing/today.jpg" alt="今日必应图片">
 ```
 
-`.github/workflows/bing.yml` 每天 UTC 00:20 / 08:20 从必应接口同步当天壁纸并更新 `today.jpg` 与 `latest.json`。
+`.github/workflows/bing.yml` 每天 UTC 00:20 / 08:20 从必应接口同步当天壁纸，写入 `img/bing/today.jpg` 与 `img/bing/latest.json`。
 图片版权归原作者，署名见 `latest.json` 的 `copyright` 字段。
 
 ## 许可
