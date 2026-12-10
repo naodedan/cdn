@@ -17,6 +17,7 @@ index.html 首页
 | 路径 | 字体 | 字重 | 版本 | 分片 |
 | --- | --- | --- | --- | --- |
 | `font/SourceHanSansSC/` | Source Han Sans SC（思源黑体，子集） | 250 / 300 / 350 / 400 / 500 / 700 / 900 | 2.005 | 七档字重共 534 个 woff2，约 14.5 MB |
+| `font/NotoSansSC/` | Noto Sans SC（思源黑体的 Google 版，子集） | 100 / 300 / 350 / 400 / 500 / 700 / 900 | 2.004 | 七档字重共 533 个 woff2，约 14.3 MB |
 | `font/WenYuanSansSC-Regular/` | WenYuan Sans SC（文渊黑体） | 400 | 1.110 | 191 个 woff2，约 7.1 MB |
 | `font/MapleMono-NF-CN-Regular/` | Maple Mono NF CN（含中文与 Nerd Font） | 400 | 7.900 | 254 个 woff2，约 10.9 MB |
 | `font/SarasaMonoSC-Regular/` | Sarasa Mono SC（更纱黑体等宽） | 400 | 1.0.44 | 258 个 woff2，约 15.5 MB |
@@ -40,6 +41,7 @@ index.html 首页
 
 ```html
 <link rel="stylesheet" href="https://cdn.life/font/SourceHanSansSC/result.css">
+<link rel="stylesheet" href="https://cdn.life/font/NotoSansSC/result.css">
 <link rel="stylesheet" href="https://cdn.life/font/WenYuanSansSC-Regular/result.css">
 <link rel="stylesheet" href="https://cdn.life/font/MapleMono-NF-CN-Regular/result.css">
 <link rel="stylesheet" href="https://cdn.life/font/SarasaMonoSC-Regular/result.css">
@@ -84,11 +86,12 @@ Google Sans Code 只覆盖拉丁字符，中英文混排时中文会自动回退
 
 ## 许可
 
-字体版权归原作者所有，五套字体均以 SIL Open Font License 1.1 授权，许可证全文随字体放在各自目录下：
+字体版权归原作者所有，六套字体均以 SIL Open Font License 1.1 授权，许可证全文随字体放在各自目录下：
 
 | 字体 | 授权 | 版权 | 许可证文件 |
 | --- | --- | --- | --- |
 | Source Han Sans SC | SIL OFL 1.1，保留字体名 Source | © 2014-2025 Adobe | `font/SourceHanSansSC/LICENSE.txt` |
+| Noto Sans SC | SIL OFL 1.1 | © 2014-2021 Adobe（Google 分发） | `font/NotoSansSC/LICENSE.txt` |
 | WenYuan Sans SC | SIL OFL 1.1，保留字体名 WenYuan Sans / 文渊黑体 | © 2024-2026 Takushun Wu | `font/WenYuanSansSC-Regular/LICENSE.txt` |
 | Maple Mono NF CN | SIL OFL 1.1 | © 2022 The Maple Mono Project Authors | `font/MapleMono-NF-CN-Regular/LICENSE.txt` |
 | Sarasa Mono SC | SIL OFL 1.1 | © 2015-2025 Renzhi Li，部分 © Inter / Adobe / Google | `font/SarasaMonoSC-Regular/LICENSE.txt` |
